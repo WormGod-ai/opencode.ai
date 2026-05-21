@@ -252,6 +252,10 @@ const handlers = {
     const session = getSession(params.id);
     return { status: session.status, idle: session.status === "idle" || session.status === "error" };
   },
+  "GET /api/session/{id}/wait": (body, params) => {
+    const session = getSession(params.id);
+    return { status: session.status, idle: session.status === "idle" || session.status === "error" };
+  },
 
   "POST /api/session/{id}/compact": async (body, params) => {
     const session = getSession(params.id);
@@ -260,6 +264,13 @@ const handlers = {
   },
 
   "GET /api/session/{id}/context": (body, params) => {
+    const session = getSession(params.id);
+    const contextMessages = session.compactedAt
+      ? session.messages.filter((m) => m.createdAt > session.compactedAt)
+      : session.messages;
+    return { data: contextMessages };
+  },
+  "POST /api/session/{id}/context": (body, params) => {
     const session = getSession(params.id);
     const contextMessages = session.compactedAt
       ? session.messages.filter((m) => m.createdAt > session.compactedAt)
@@ -294,6 +305,7 @@ const handlers = {
     ],
   }),
 
+  "POST /api/provider": () => ({ status: "ok" }),
   "GET /api/provider/{id}": (body, params) => ({
     data: {
       id: params.id,
@@ -472,6 +484,8 @@ const handlers = {
   // Auth
   "DELETE /auth/{id}": () => ({ status: "ok" }),
   "PUT /auth/{id}": async (body) => ({ status: "ok" }),
+  "POST /auth/{id}": async (body) => ({ status: "ok" }),
+  "GET /auth/{id}": () => ({ data: null }),
 };
 
 // --- Register non-JSON fallback routes ---
