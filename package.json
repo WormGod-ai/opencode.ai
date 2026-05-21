@@ -1,0 +1,11 @@
+{
+  "name": "opencode-web",
+  "version": "1.15.6",
+  "private": true,
+  "description": "OpenCode AI - Web version (ported from desktop)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
